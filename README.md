@@ -1,50 +1,49 @@
-[![Latest Stable Version](http://poser.pugx.org/ladumor/laravel-swagger/v)](https://packagist.org/packages/ladumor/laravel-swagger)
-[![Daily Downloads](http://poser.pugx.org/ladumor/laravel-swagger/d/daily)](https://packagist.org/packages/ladumor/laravel-swagger)
-[![Monthly Downloads](http://poser.pugx.org/ladumor/laravel-swagger/d/monthly)](https://packagist.org/packages/ladumor/laravel-swagger)
-[![Total Downloads](http://poser.pugx.org/ladumor/laravel-swagger/downloads)](https://packagist.org/packages/ladumor/laravel-swagger)
-[![License](http://poser.pugx.org/ladumor/laravel-swagger/license)](https://packagist.org/packages/ladumor/laravel-swagger)
-[![PHP Version Require](http://poser.pugx.org/ladumor/laravel-swagger/require/php)](https://packagist.org/packages/ladumor/laravel-swagger)
-
 # Laravel Swagger
 
-## Installation
+Add an interactive Swagger UI documentation page to your Laravel API with one Artisan command. The package publishes the docs view and a starter `swagger.yaml` you extend with your own endpoints.
 
-Install the package by the following command,
+[![Latest Stable Version](https://poser.pugx.org/ladumor/laravel-swagger/v)](https://packagist.org/packages/ladumor/laravel-swagger)
+[![Total Downloads](https://poser.pugx.org/ladumor/laravel-swagger/downloads)](https://packagist.org/packages/ladumor/laravel-swagger)
+[![License](https://poser.pugx.org/ladumor/laravel-swagger/license)](LICENSE.md)
 
-    composer require ladumor/laravel-swagger
+<a href="https://www.buymeacoffee.com/ladumor" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-red.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
-## Add Provider
+## Documentation
 
-Add the provider to your `config/app.php` into `provider` section if using lower version of laravel,
+**Full documentation: [ladumortech.com/open-source/laravel-swagger](https://ladumortech.com/open-source/laravel-swagger)**
 
-    Ladumor\LaravelSwagger\LaravelSwaggerServiceProvider::class,
+Writing your API description, bearer token auth, file uploads, keeping the docs private, customising the page and troubleshooting are all there.
 
-## Add Facade
+## Quick start
 
-Add the Facade to your `config/app.php` into `aliases` section,
+Requires PHP 5.6+ and Laravel 5.4+.
 
-    'LaravelSwagger' => \Ladumor\LaravelSwagger\LaravelSwaggerServiceProvider::class,
-
-## Generate Swagger file and publish the Assets. like, view
-
-Run the following command to publish config file,
-
-    php artisan laravel-swagger:generate
-
-## Add route in `web.php` file
-
-```
-Route::get('/swagger-docs', function () {
-    return view('swagger.index');
-});
+```bash
+composer require ladumor/laravel-swagger --dev
+php artisan laravel-swagger:generate
 ```
 
-## Other Packages
- * [One Signal](https://github.com/shailesh-ladumor/one-signal)
- * [Laravel PWA](https://github.com/shailesh-ladumor/laravel-pwa) (Progressive Web Application)
+Add a route in `routes/web.php`:
 
-## Learn Laravel Packages here
+```php
+Route::view('/swagger-docs', 'swagger.index');
+```
+
+Then open `/swagger-docs` and edit `public/swagger/swagger.yaml` to describe your API.
+
+> Run the generate command only once: it overwrites both published files every time it runs.
+
+## Other packages
+
+* [Laravel One Signal](https://ladumortech.com/open-source/one-signal): push, email and SMS notifications
+* [Laravel PWA](https://ladumortech.com/open-source/laravel-pwa): turn a Laravel site into an installable app
+
+## Video tutorials
+
+Learn Laravel packages on the [YouTube channel](https://www.youtube.com/c/LaravelPackageTutorial).
+
 [<img src="https://img.youtube.com/vi/yMtsgBsqDQs/0.jpg" width="580">](https://www.youtube.com/c/LaravelPackageTutorial)
 
-### License
-The MIT License (MIT). Please see [License](LICENSE.md) File for more information   
+## License
+
+The MIT License (MIT). See [LICENSE.md](LICENSE.md).
